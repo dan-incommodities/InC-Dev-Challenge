@@ -6,9 +6,16 @@ data:
   path: "data_dah.csv"  # absolute or relative path
 
 engine:
-  start: "2059-01-05"   # first entry_time date to trade (YYYY-MM-DD)
-  end:   "2060-12-30"   # last entry_time date to trade
+  start: "2059-01-05 00:00:00+01:00"   # first entry_time date to trade (YYYY-MM-DD)
+  end:   "2060-12-30 23:59:59+01:00"   # last entry_time date to trade
   end_now: "2060-05-31 11:50:00+01:00"  # enforce no-future access
+
+optimizer:
+  model_params: # default model run parameters
+    a: 10
+    b: 15
+  search_grid:  # search range definition per model variable [start, end, step] (optional)
+    b: [16, 18, 1]
 
 risk:
   per_hour_bounds: [-10, 10]
@@ -20,7 +27,8 @@ costs:
 
 components:
   datasource: "src.data.datasource:CSVDayaheadDataSource"
-  model: "src.models.baseline:YesterdayPremiumModel"
+  model: "src.models.toymodel:ToyModel"
+  optimizer: "src.engine.optimizer:GridSearchOptimizer"
   policy: "src.strategy.baseline:SignPolicy"
   risk: "src.risk.manager:SimpleRiskManager"
   broker: "src.exec.broker:SimpleBroker"
